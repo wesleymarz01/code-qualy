@@ -1,9 +1,112 @@
-# Skill Code Quality (Claude Code)
+# Skill Coach Quali — `code-quality` para o Claude Code
 
-Skill pessoal de qualidade de código para o Claude Code: simplicidade, preservação do código que já funciona, menor alteração necessária e registro de revisões para evitar retrabalho.
+Uma skill de qualidade de código para o Claude Code, com quatro agentes especialistas que revisam e testam o trabalho **só quando vale a pena e só com a sua autorização**.
+
+## Que problema resolve
+
+Assistentes de código costumam errar para dois lados: mudam código que já funcionava (refatoração por gosto, "melhorias" fora do pedido) ou entram em loops de revisão que consomem tempo e tokens sem ganho. O Skill Coach Quali define um padrão único para o Claude:
+
+- fazer a **menor alteração necessária** e preservar o que já funciona;
+- **classificar o risco** da tarefa antes de começar e ajustar o rigor a ele;
+- chamar **revisores independentes** só quando agregam valor, sem duplicar análises;
+- **limitar os ciclos** de correção e revisão;
+- **nunca afirmar** que algo foi testado quando não foi.
+
+## Como funciona
+
+### 1. Classificação da tarefa
+
+| Nível | Quando | O que acontece |
+|---|---|---|
+| **0 — Simples** | alteração localizada, baixo risco | só as regras da skill; nenhum agente, nenhuma pergunta sobre especialistas |
+| **1 — Moderado** | vários arquivos, lógica existente, impacto moderado | regras completas; o Claude **recomenda** um especialista em uma linha, sem ativá-lo |
+| **2 — Alto risco** | autenticação, segurança, banco, migrações, exclusões, APIs públicas, refatoração estrutural | o Claude recomenda os especialistas, com o motivo, e **pede autorização** antes de ativá-los |
+
+### 2. Os especialistas
+
+| Agente | Papel | Quando entra | Ferramentas |
+|---|---|---|---|
+| `cq-architect` | estrutura, módulos, acoplamento, fluxo de dados, contratos, escolha de tecnologia | **antes** da implementação, em mudanças estruturais | Read, Grep, Glob |
+| `cq-qa-tester` | testes funcionais, regressão, fluxos, casos de borda, critérios de aceitação | **depois** da implementação, quando há algo concreto a testar | Read, Grep, Glob, Bash |
+| `cq-code-reviewer` | bugs, lógica, regressões, qualidade da implementação | revisão final | Read, Grep, Glob |
+| `cq-security-reviewer` | autenticação, permissões/RLS, dados pessoais (LGPD), segredos, upload de arquivos, exposição de API | revisão final, **só** se a mudança tocar um desses temas | Read, Grep, Glob |
+
+Todos usam o modelo Sonnet por padrão, nenhum edita arquivos e nenhum pode chamar outro agente. Cada um separa o que verificou do que é hipótese, e hipótese nunca vira bloqueio. O QA marca cada teste como `[EXECUTADO]`, `[ANALISADO]` ou `[NÃO EXECUTADO]`, não instala nem baixa pacotes sem autorização e confere com `git status` que o projeto ficou intacto.
+
+### 3. Ordem de entrada
+
+Só para os especialistas pertinentes e autorizados:
+
+```
+cq-architect (consulta antes de implementar)
+        → implementação pelo Claude principal
+        → cq-qa-tester (testa a implementação pronta)
+        → cq-code-reviewer + cq-security-reviewer, se houver gatilho (revisão final)
+```
+
+### 4. Consolidação e ciclos
+
+- **Consolidação:** quando mais de um especialista participa, o Claude junta os apontamentos sobre o mesmo problema num item só, preserva as evidências, prioriza por impacto e evidência (nunca pelo agente que achou) e só leva ao usuário divergências que envolvam decisão relevante, risco ou trade-off.
+- **Limite global:** no máximo **2 ciclos** de correção e revisão por entrega, somando todos os especialistas. Os achados do QA entram no 1º ciclo junto com os da revisão final. No 2º ciclo, o mesmo especialista recebe só o diff das correções. Não há 3º ciclo automático: o que restar é apresentado com gravidade e riscos, e o Claude pede autorização para continuar.
+- **Proporcionalidade:** observações e hipóteses vão para o relatório sem consumir ciclo.
+
+### 5. Verificação final (Approval Gate)
+
+Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o comando) e o que não foi (com o motivo), quais especialistas atuaram, o veredito de cada um e um relatório consolidado de achados, correções e pendências.
 
 ## Instalação
 
-Copie a pasta `code-quality` para `~/.claude/skills/` (no Windows: `C:\Users\<usuario>\.claude\skills\`).
+Requisito: Claude Code com suporte a skills e subagentes. Os agentes pedem acesso ao modelo Sonnet.
 
-O Claude Code carrega a skill quando a tarefa envolve implementar, corrigir, revisar ou refatorar código. Também dá para chamá-la com `/code-quality`.
+Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
+
+```bash
+# macOS / Linux / Git Bash no Windows
+git clone https://github.com/wesleymarz01/claude-skill-code-quality.git
+cd claude-skill-code-quality
+mkdir -p ~/.claude/skills ~/.claude/agents
+cp -r code-quality ~/.claude/skills/
+cp agents/cq-*.md ~/.claude/agents/
+```
+
+No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`.
+
+Abra uma sessão nova do Claude Code depois de copiar. Agentes criados durante uma sessão só ficam disponíveis a partir da mensagem seguinte.
+
+Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, compare antes de sobrescrever.
+
+## Como usar
+
+- **Automático:** o Claude Code decide carregar a skill pela descrição quando a tarefa envolve implementar, corrigir, revisar ou refatorar código.
+- **Manual:** digite `/code-quality` para carregá-la explicitamente.
+- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança".
+
+### Exemplos
+
+| Pedido | O que esperar |
+|---|---|
+| "Ajuste o espaçamento do botão de salvar" | Nível 0: a alteração e uma linha de resumo; nenhum agente |
+| "Corrija o cálculo de desconto no carrinho" | Nível 1: correção, testes e, se você aceitar, `cq-qa-tester` e `cq-code-reviewer` |
+| "Adicione exclusão de conta com remoção dos dados (LGPD)" | Nível 2: recomendação de `cq-qa-tester`, `cq-code-reviewer` e `cq-security-reviewer`, com autorização antes |
+| "Divida o módulo de API em serviços por domínio" | Nível 2: `cq-architect` antes de implementar, depois QA e revisão final, se pertinentes |
+
+## Limitações conhecidas
+
+- **Ativação automática não garantida:** carregar a skill sozinha depende de o modelo escolher fazer isso pela descrição. Use `/code-quality` quando quiser ter certeza.
+- **Regras por instrução:** as proibições do `cq-qa-tester` (não editar, não instalar, não testar em produção) estão nas instruções do agente. Ele tem acesso a Bash, que tecnicamente poderia escrever arquivos. Use as permissões do Claude Code se precisar de uma barreira rígida.
+- **Retomar o mesmo agente no 2º ciclo** usa a ferramenta `SendMessage` do Claude Code. Se ela não estiver disponível no seu ambiente, abra o agente de novo enviando só o diff das correções.
+- **Agentes de plugins:** se você usa plugins com revisores próprios, a skill orienta o Claude a preferir os `cq-*` dentro deste fluxo. Isso não desativa os plugins.
+- **Idioma:** as instruções estão em português do Brasil.
+- **Ambiente de validação:** a skill foi desenvolvida e testada no Claude Code em Windows, em projetos TypeScript/Vite e Supabase.
+
+## Estrutura
+
+```
+code-quality/
+  SKILL.md                 regras, níveis, fluxo dos especialistas, ciclos e verificação final
+agents/
+  cq-architect.md
+  cq-code-reviewer.md
+  cq-qa-tester.md
+  cq-security-reviewer.md
+```
