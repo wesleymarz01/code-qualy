@@ -49,10 +49,13 @@ cq-architect (consulta antes de implementar)
 - **Consolidação:** quando mais de um especialista participa, o Claude junta os apontamentos sobre o mesmo problema num item só, preserva as evidências, prioriza por impacto e evidência (nunca pelo agente que achou) e só leva ao usuário divergências que envolvam decisão relevante, risco ou trade-off.
 - **Limite global:** no máximo **2 ciclos** de correção e revisão por entrega, somando todos os especialistas. Os achados do QA entram no 1º ciclo junto com os da revisão final. No 2º ciclo, o mesmo especialista recebe só o diff das correções. Não há 3º ciclo automático: o que restar é apresentado com gravidade e riscos, e o Claude pede autorização para continuar.
 - **Proporcionalidade:** observações e hipóteses vão para o relatório sem consumir ciclo.
+- **Evidências e classificação:** cada achado mantém sua evidência, e o relatório separa problema confirmado, hipótese e observação. Quem pede a análise descreve o problema, os arquivos e as alterações, sem antecipar conclusões; um item sem alteração vai só com o pedido de verificar se o problema persiste.
+- **Cobertura:** o relatório registra, quando possível, o que cada especialista de fato analisou (arquivos, áreas, itens) e o que ficou de fora. Aprovação de um agente não significa que ele revisou o projeto todo.
+- **Decisões de produto:** um achado que depende de escolha sua, e não é necessariamente um defeito, aparece à parte, com o comportamento atual, a consequência e as alternativas. Fica pendente da sua decisão, sem virar correção obrigatória nem consumir ciclo.
 
 ### 5. Verificação final (Approval Gate)
 
-Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o comando) e o que não foi (com o motivo), quais especialistas atuaram, o veredito de cada um e um relatório consolidado de achados, correções e pendências.
+Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o comando) e o que não foi (com o motivo), quais especialistas atuaram, o veredito de cada um e um relatório consolidado de achados, correções e pendências. Se um especialista recomendado não foi acionado (por exemplo, porque você recusou), o relatório diz qual era, por que seria pertinente e se a ausência limita a cobertura. Isso não bloqueia a conclusão nem obriga a ativação.
 
 ## Instalação
 
