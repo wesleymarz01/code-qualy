@@ -56,7 +56,38 @@ Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o
 
 ## Instalação
 
-Requisito: Claude Code com suporte a skills e subagentes. Os agentes pedem acesso ao modelo Sonnet.
+Requisito: Claude Code com suporte a plugins, skills e subagentes. Os agentes pedem acesso ao modelo Sonnet.
+
+### Recomendado: plugin
+
+Este repositório é ao mesmo tempo o plugin `skill-coach-quali` e um marketplace com o mesmo nome. Dentro do Claude Code:
+
+```
+/plugin marketplace add wesleymarz01/claude-skill-code-quality
+/plugin install skill-coach-quali@skill-coach-quali
+```
+
+No Claude Code 2.1.275 ou mais recente, dá para fazer em um passo:
+
+```
+/plugin install skill-coach-quali --marketplace wesleymarz01/claude-skill-code-quality
+```
+
+Pelo terminal, o equivalente é:
+
+```bash
+claude plugin marketplace add wesleymarz01/claude-skill-code-quality
+claude plugin install skill-coach-quali@skill-coach-quali
+```
+
+Abra uma sessão nova depois de instalar. Para conferir, rode `claude plugin details skill-coach-quali`: ele deve listar 1 skill (`code-quality`) e 4 agentes (`cq-*`).
+
+- **Atualizar:** `claude plugin update skill-coach-quali`
+- **Desinstalar:** `claude plugin uninstall skill-coach-quali`
+
+> Não use o plugin e a instalação manual ao mesmo tempo: a skill e os agentes apareceriam duas vezes (`code-quality` e `skill-coach-quali:code-quality`, `cq-architect` e `skill-coach-quali:cq-architect`). Se você já fez a instalação manual, apague `~/.claude/skills/code-quality` e `~/.claude/agents/cq-*.md` antes de instalar o plugin.
+
+### Alternativa: instalação manual
 
 Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 
@@ -65,21 +96,17 @@ Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 git clone https://github.com/wesleymarz01/claude-skill-code-quality.git
 cd claude-skill-code-quality
 mkdir -p ~/.claude/skills ~/.claude/agents
-cp -r code-quality ~/.claude/skills/
+cp -r skills/code-quality ~/.claude/skills/
 cp agents/cq-*.md ~/.claude/agents/
 ```
 
-No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`.
-
-Abra uma sessão nova do Claude Code depois de copiar. Agentes criados durante uma sessão só ficam disponíveis a partir da mensagem seguinte.
-
-Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, compare antes de sobrescrever.
+No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`. Abra uma sessão nova depois de copiar. Para atualizar, repita a cópia. Para desinstalar, apague os mesmos arquivos.
 
 ## Como usar
 
 - **Automático:** o Claude Code decide carregar a skill pela descrição quando a tarefa envolve implementar, corrigir, revisar ou refatorar código.
-- **Manual:** digite `/code-quality` para carregá-la explicitamente.
-- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança".
+- **Manual:** digite `/skill-coach-quali:code-quality` (plugin) ou `/code-quality` (instalação manual) para carregá-la explicitamente.
+- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança". No plugin, os agentes aparecem com o prefixo `skill-coach-quali:` (por exemplo, `skill-coach-quali:cq-security-reviewer`).
 
 ### Exemplos
 
@@ -92,7 +119,7 @@ Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, co
 
 ## Limitações conhecidas
 
-- **Ativação automática não garantida:** carregar a skill sozinha depende de o modelo escolher fazer isso pela descrição. Use `/code-quality` quando quiser ter certeza.
+- **Ativação automática não garantida:** carregar a skill sozinha depende de o modelo escolher fazer isso pela descrição. Use o comando manual quando quiser ter certeza.
 - **Regras por instrução:** as proibições do `cq-qa-tester` (não editar, não instalar, não testar em produção) estão nas instruções do agente. Ele tem acesso a Bash, que tecnicamente poderia escrever arquivos. Use as permissões do Claude Code se precisar de uma barreira rígida.
 - **Retomar o mesmo agente no 2º ciclo** usa a ferramenta `SendMessage` do Claude Code. Se ela não estiver disponível no seu ambiente, abra o agente de novo enviando só o diff das correções.
 - **Agentes de plugins:** se você usa plugins com revisores próprios, a skill orienta o Claude a preferir os `cq-*` dentro deste fluxo. Isso não desativa os plugins.
@@ -102,7 +129,10 @@ Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, co
 ## Estrutura
 
 ```
-code-quality/
+.claude-plugin/
+  plugin.json              manifesto do plugin skill-coach-quali
+  marketplace.json         marketplace com o mesmo nome, apontando para este repositório
+skills/code-quality/
   SKILL.md                 regras, níveis, fluxo dos especialistas, ciclos e verificação final
 agents/
   cq-architect.md
