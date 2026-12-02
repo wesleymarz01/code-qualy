@@ -66,20 +66,20 @@ Requisito: Claude Code com suporte a plugins, skills e subagentes. Os agentes pe
 Este repositório é ao mesmo tempo o plugin `code-qualy` e um marketplace com o mesmo nome. Dentro do Claude Code:
 
 ```
-/plugin marketplace add wesleymarz01/claude-skill-code-quality
+/plugin marketplace add wesleymarz01/code-qualy
 /plugin install code-qualy@code-qualy
 ```
 
-No Claude Code 2.1.275 ou mais recente, dá para fazer em um passo:
+Nas versões do Claude Code em que o `/plugin install` aceita a opção `--marketplace` (testado na 2.1.318), dá para fazer em um passo. Se a sua versão não aceitar a opção, use os dois comandos acima.
 
 ```
-/plugin install code-qualy --marketplace wesleymarz01/claude-skill-code-quality
+/plugin install code-qualy --marketplace wesleymarz01/code-qualy
 ```
 
 Pelo terminal, o equivalente é:
 
 ```bash
-claude plugin marketplace add wesleymarz01/claude-skill-code-quality
+claude plugin marketplace add wesleymarz01/code-qualy
 claude plugin install code-qualy@code-qualy
 ```
 
@@ -96,8 +96,8 @@ Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 
 ```bash
 # macOS / Linux / Git Bash no Windows
-git clone https://github.com/wesleymarz01/claude-skill-code-quality.git
-cd claude-skill-code-quality
+git clone https://github.com/wesleymarz01/code-qualy.git
+cd code-qualy
 mkdir -p ~/.claude/skills ~/.claude/agents
 cp -r skills/code-qualy ~/.claude/skills/
 cp agents/cq-*.md ~/.claude/agents/
@@ -149,7 +149,7 @@ agents/
 - **Nome oficial:** Code Qualy (sempre com Y). Nomes anteriores, como Skill Coach Quali, Code Quali e `code-quality`, não são mais usados.
 - **Skill e plugin:** `code-qualy`.
 - **Agentes:** o prefixo `cq-` significa **C**ode **Q**ualy. Os nomes `cq-architect`, `cq-code-reviewer`, `cq-qa-tester` e `cq-security-reviewer` foram mantidos.
-- **Repositório:** o endereço no GitHub continua `wesleymarz01/claude-skill-code-quality`. Ele é um identificador técnico usado nos comandos de instalação.
+- **Repositório:** `wesleymarz01/code-qualy`. O nome anterior era `claude-skill-code-quality`, e o GitHub redireciona os endereços antigos.
 
 ## License
 
