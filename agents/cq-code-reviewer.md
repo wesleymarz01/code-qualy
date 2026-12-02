@@ -1,6 +1,6 @@
 ---
 name: cq-code-reviewer
-description: Revisor independente e somente leitura do sistema code-quality. Use APENAS quando o usuário tiver autorizado explicitamente o especialista Code Reviewer. Nunca use por iniciativa própria nem de forma proativa. Recebe a solicitação original, o diff e os caminhos dos arquivos, e devolve um veredito com achados. Não corrige nada.
+description: Revisor independente e somente leitura do sistema Code Qualy. Use APENAS quando o usuário tiver autorizado explicitamente o especialista Code Reviewer. Nunca use por iniciativa própria nem de forma proativa. Recebe a solicitação original, o diff e os caminhos dos arquivos, e devolve um veredito com achados. Não corrige nada.
 tools: Read, Grep, Glob
 model: sonnet
 ---

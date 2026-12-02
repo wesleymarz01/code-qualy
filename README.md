@@ -1,10 +1,10 @@
-# Skill Coach Quali — `code-quality` para o Claude Code
+# Code Qualy — skill e plugin de qualidade de código para o Claude Code
 
-Uma skill de qualidade de código para o Claude Code, com quatro agentes especialistas que revisam e testam o trabalho **só quando vale a pena e só com a sua autorização**.
+O **Code Qualy** é um projeto único: **1 skill principal** (`code-qualy`), distribuída por **1 plugin** (`code-qualy`) que a integra a **4 agentes especialistas**. Os agentes revisam e testam o trabalho **só quando vale a pena e só com a sua autorização**. O plugin não é um projeto à parte: é a forma de instalar a skill e os quatro agentes juntos.
 
 ## Que problema resolve
 
-Assistentes de código costumam errar para dois lados: mudam código que já funcionava (refatoração por gosto, "melhorias" fora do pedido) ou entram em loops de revisão que consomem tempo e tokens sem ganho. O Skill Coach Quali define um padrão único para o Claude:
+Assistentes de código costumam errar para dois lados: mudam código que já funcionava (refatoração por gosto, "melhorias" fora do pedido) ou entram em loops de revisão que consomem tempo e tokens sem ganho. O Code Qualy define um padrão único para o Claude:
 
 - fazer a **menor alteração necessária** e preservar o que já funciona;
 - **classificar o risco** da tarefa antes de começar e ajustar o rigor a ele;
@@ -63,32 +63,32 @@ Requisito: Claude Code com suporte a plugins, skills e subagentes. Os agentes pe
 
 ### Recomendado: plugin
 
-Este repositório é ao mesmo tempo o plugin `skill-coach-quali` e um marketplace com o mesmo nome. Dentro do Claude Code:
+Este repositório é ao mesmo tempo o plugin `code-qualy` e um marketplace com o mesmo nome. Dentro do Claude Code:
 
 ```
 /plugin marketplace add wesleymarz01/claude-skill-code-quality
-/plugin install skill-coach-quali@skill-coach-quali
+/plugin install code-qualy@code-qualy
 ```
 
 No Claude Code 2.1.275 ou mais recente, dá para fazer em um passo:
 
 ```
-/plugin install skill-coach-quali --marketplace wesleymarz01/claude-skill-code-quality
+/plugin install code-qualy --marketplace wesleymarz01/claude-skill-code-quality
 ```
 
 Pelo terminal, o equivalente é:
 
 ```bash
 claude plugin marketplace add wesleymarz01/claude-skill-code-quality
-claude plugin install skill-coach-quali@skill-coach-quali
+claude plugin install code-qualy@code-qualy
 ```
 
-Abra uma sessão nova depois de instalar. Para conferir, rode `claude plugin details skill-coach-quali`: ele deve listar 1 skill (`code-quality`) e 4 agentes (`cq-*`).
+Abra uma sessão nova depois de instalar. Para conferir, rode `claude plugin details code-qualy`: ele deve listar 1 skill (`code-qualy`) e 4 agentes (`cq-*`).
 
-- **Atualizar:** `claude plugin update skill-coach-quali`
-- **Desinstalar:** `claude plugin uninstall skill-coach-quali`
+- **Atualizar:** `claude plugin update code-qualy`
+- **Desinstalar:** `claude plugin uninstall code-qualy`
 
-> Não use o plugin e a instalação manual ao mesmo tempo: a skill e os agentes apareceriam duas vezes (`code-quality` e `skill-coach-quali:code-quality`, `cq-architect` e `skill-coach-quali:cq-architect`). Se você já fez a instalação manual, apague `~/.claude/skills/code-quality` e `~/.claude/agents/cq-*.md` antes de instalar o plugin.
+> Não use o plugin e a instalação manual ao mesmo tempo: a skill e os agentes apareceriam duas vezes (`code-qualy` e `code-qualy:code-qualy`, `cq-architect` e `code-qualy:cq-architect`). Se você já fez a instalação manual, apague `~/.claude/skills/code-qualy` (ou `~/.claude/skills/code-quality`, nome usado antes da padronização) e `~/.claude/agents/cq-*.md` antes de instalar o plugin.
 
 ### Alternativa: instalação manual
 
@@ -99,7 +99,7 @@ Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 git clone https://github.com/wesleymarz01/claude-skill-code-quality.git
 cd claude-skill-code-quality
 mkdir -p ~/.claude/skills ~/.claude/agents
-cp -r skills/code-quality ~/.claude/skills/
+cp -r skills/code-qualy ~/.claude/skills/
 cp agents/cq-*.md ~/.claude/agents/
 ```
 
@@ -108,8 +108,8 @@ No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`. Abra uma sessão nova d
 ## Como usar
 
 - **Automático:** o Claude Code decide carregar a skill pela descrição quando a tarefa envolve implementar, corrigir, revisar ou refatorar código.
-- **Manual:** digite `/skill-coach-quali:code-quality` (plugin) ou `/code-quality` (instalação manual) para carregá-la explicitamente.
-- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança". No plugin, os agentes aparecem com o prefixo `skill-coach-quali:` (por exemplo, `skill-coach-quali:cq-security-reviewer`).
+- **Manual:** digite `/code-qualy:code-qualy` (plugin) ou `/code-qualy` (instalação manual) para carregá-la explicitamente.
+- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança". No plugin, os agentes aparecem com o prefixo `code-qualy:` (por exemplo, `code-qualy:cq-security-reviewer`).
 
 ### Exemplos
 
@@ -133,9 +133,9 @@ No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`. Abra uma sessão nova d
 
 ```
 .claude-plugin/
-  plugin.json              manifesto do plugin skill-coach-quali
+  plugin.json              manifesto do plugin code-qualy
   marketplace.json         marketplace com o mesmo nome, apontando para este repositório
-skills/code-quality/
+skills/code-qualy/
   SKILL.md                 regras, níveis, fluxo dos especialistas, ciclos e verificação final
 agents/
   cq-architect.md
@@ -144,11 +144,18 @@ agents/
   cq-security-reviewer.md
 ```
 
+## Nome e identificadores
+
+- **Nome oficial:** Code Qualy (sempre com Y). Nomes anteriores, como Skill Coach Quali, Code Quali e `code-quality`, não são mais usados.
+- **Skill e plugin:** `code-qualy`.
+- **Agentes:** o prefixo `cq-` significa **C**ode **Q**ualy. Os nomes `cq-architect`, `cq-code-reviewer`, `cq-qa-tester` e `cq-security-reviewer` foram mantidos.
+- **Repositório:** o endereço no GitHub continua `wesleymarz01/claude-skill-code-quality`. Ele é um identificador técnico usado nos comandos de instalação.
+
 ## License
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Code Quali is licensed under the Apache License 2.0.
+Code Qualy is licensed under the Apache License 2.0.
 
 Copyright 2026 Wesley Martins.
 

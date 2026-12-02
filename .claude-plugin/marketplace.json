@@ -1,16 +1,16 @@
 {
-  "name": "skill-coach-quali",
-  "description": "Marketplace for the Skill Coach Quali plugin: code-quality skill plus architecture, QA, code review and security agents for Claude Code.",
+  "name": "code-qualy",
+  "description": "Marketplace for the Code Qualy plugin: the Code Qualy skill plus architecture, QA, code review and security agents for Claude Code.",
   "owner": {
     "name": "Wesley Martins"
   },
   "plugins": [
     {
-      "name": "skill-coach-quali",
+      "name": "code-qualy",
       "source": "./",
-      "description": "Quality engineering workflow for Claude Code with specialized architecture, QA, code review and security agents.",
+      "description": "Code Qualy: quality engineering workflow for Claude Code — one skill plus specialized architecture, QA, code review and security agents.",
       "version": "1.0.0",
-      "license": "MIT"
+      "license": "Apache-2.0"
     }
   ]
 }
