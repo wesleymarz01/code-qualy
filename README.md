@@ -110,3 +110,13 @@ agents/
   cq-qa-tester.md
   cq-security-reviewer.md
 ```
+
+## License
+
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+Code Quali is licensed under the Apache License 2.0.
+
+Copyright 2026 Wesley Martins.
+
+See the [LICENSE](LICENSE) file for details.
