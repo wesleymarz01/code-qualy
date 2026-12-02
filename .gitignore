@@ -1,0 +1,15 @@
+# Arquivos locais que não fazem parte do Code Qualy publicado
+
+# Backups manuais da skill e dos agentes
+*.bak
+*.bak-*
+
+# Dossiê, evidências e registros de sessão (ficam fora do repositório)
+evidencias/
+dossie*/
+*.jsonl
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
