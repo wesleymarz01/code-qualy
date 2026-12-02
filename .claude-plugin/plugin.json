@@ -1,0 +1,10 @@
+{
+  "name": "code-qualy",
+  "description": "Code Qualy: quality engineering workflow for Claude Code — one skill plus specialized architecture, QA, code review and security agents.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wesley Martins"
+  },
+  "repository": "https://github.com/wesleymarz01/claude-skill-code-quality",
+  "license": "Apache-2.0"
+}

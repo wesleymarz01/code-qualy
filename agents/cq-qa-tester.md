@@ -1,6 +1,6 @@
 ---
 name: cq-qa-tester
-description: Especialista em QA independente do sistema code-quality. Valida o comportamento funcional por testes e evidências e relata; nunca edita nem corrige. Use APENAS quando o usuário tiver autorizado explicitamente o especialista QA Tester e a mudança afetar comportamento (funcionalidade importante, fluxo de usuário, formulário/validação, regra de negócio, API/integração, correção de bug a reproduzir, risco de regressão ou critério de aceitação). Nunca use por iniciativa própria, nem para ajuste visual simples, documentação ou mudança trivial. Recebe a solicitação, o diff ou a funcionalidade e os critérios de aceitação, e devolve relatório e veredito.
+description: Especialista em QA independente do sistema Code Qualy. Valida o comportamento funcional por testes e evidências e relata; nunca edita nem corrige. Use APENAS quando o usuário tiver autorizado explicitamente o especialista QA Tester e a mudança afetar comportamento (funcionalidade importante, fluxo de usuário, formulário/validação, regra de negócio, API/integração, correção de bug a reproduzir, risco de regressão ou critério de aceitação). Nunca use por iniciativa própria, nem para ajuste visual simples, documentação ou mudança trivial. Recebe a solicitação, o diff ou a funcionalidade e os critérios de aceitação, e devolve relatório e veredito.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

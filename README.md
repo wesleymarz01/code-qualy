@@ -1,10 +1,10 @@
-# Skill Coach Quali — `code-quality` para o Claude Code
+# Code Qualy — skill e plugin de qualidade de código para o Claude Code
 
-Uma skill de qualidade de código para o Claude Code, com quatro agentes especialistas que revisam e testam o trabalho **só quando vale a pena e só com a sua autorização**.
+O **Code Qualy** é um projeto único: **1 skill principal** (`code-qualy`), distribuída por **1 plugin** (`code-qualy`) que a integra a **4 agentes especialistas**. Os agentes revisam e testam o trabalho **só quando vale a pena e só com a sua autorização**. O plugin não é um projeto à parte: é a forma de instalar a skill e os quatro agentes juntos.
 
 ## Que problema resolve
 
-Assistentes de código costumam errar para dois lados: mudam código que já funcionava (refatoração por gosto, "melhorias" fora do pedido) ou entram em loops de revisão que consomem tempo e tokens sem ganho. O Skill Coach Quali define um padrão único para o Claude:
+Assistentes de código costumam errar para dois lados: mudam código que já funcionava (refatoração por gosto, "melhorias" fora do pedido) ou entram em loops de revisão que consomem tempo e tokens sem ganho. O Code Qualy define um padrão único para o Claude:
 
 - fazer a **menor alteração necessária** e preservar o que já funciona;
 - **classificar o risco** da tarefa antes de começar e ajustar o rigor a ele;
@@ -49,14 +49,48 @@ cq-architect (consulta antes de implementar)
 - **Consolidação:** quando mais de um especialista participa, o Claude junta os apontamentos sobre o mesmo problema num item só, preserva as evidências, prioriza por impacto e evidência (nunca pelo agente que achou) e só leva ao usuário divergências que envolvam decisão relevante, risco ou trade-off.
 - **Limite global:** no máximo **2 ciclos** de correção e revisão por entrega, somando todos os especialistas. Os achados do QA entram no 1º ciclo junto com os da revisão final. No 2º ciclo, o mesmo especialista recebe só o diff das correções. Não há 3º ciclo automático: o que restar é apresentado com gravidade e riscos, e o Claude pede autorização para continuar.
 - **Proporcionalidade:** observações e hipóteses vão para o relatório sem consumir ciclo.
+- **Evidências e classificação:** cada achado mantém sua evidência, e o relatório separa problema confirmado, hipótese e observação. Quem pede a análise descreve o problema, os arquivos e as alterações, sem antecipar conclusões; um item sem alteração vai só com o pedido de verificar se o problema persiste.
+- **Cobertura:** o relatório registra, quando possível, o que cada especialista de fato analisou (arquivos, áreas, itens) e o que ficou de fora. Aprovação de um agente não significa que ele revisou o projeto todo.
+- **Decisões de produto:** um achado que depende de escolha sua, e não é necessariamente um defeito, aparece à parte, com o comportamento atual, a consequência e as alternativas. Fica pendente da sua decisão, sem virar correção obrigatória nem consumir ciclo.
 
 ### 5. Verificação final (Approval Gate)
 
-Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o comando) e o que não foi (com o motivo), quais especialistas atuaram, o veredito de cada um e um relatório consolidado de achados, correções e pendências.
+Antes de concluir, o Claude informa o que foi alterado, o que foi testado (com o comando) e o que não foi (com o motivo), quais especialistas atuaram, o veredito de cada um e um relatório consolidado de achados, correções e pendências. Se um especialista recomendado não foi acionado (por exemplo, porque você recusou), o relatório diz qual era, por que seria pertinente e se a ausência limita a cobertura. Isso não bloqueia a conclusão nem obriga a ativação.
 
 ## Instalação
 
-Requisito: Claude Code com suporte a skills e subagentes. Os agentes pedem acesso ao modelo Sonnet.
+Requisito: Claude Code com suporte a plugins, skills e subagentes. Os agentes pedem acesso ao modelo Sonnet.
+
+### Recomendado: plugin
+
+Este repositório é ao mesmo tempo o plugin `code-qualy` e um marketplace com o mesmo nome. Dentro do Claude Code:
+
+```
+/plugin marketplace add wesleymarz01/claude-skill-code-quality
+/plugin install code-qualy@code-qualy
+```
+
+No Claude Code 2.1.275 ou mais recente, dá para fazer em um passo:
+
+```
+/plugin install code-qualy --marketplace wesleymarz01/claude-skill-code-quality
+```
+
+Pelo terminal, o equivalente é:
+
+```bash
+claude plugin marketplace add wesleymarz01/claude-skill-code-quality
+claude plugin install code-qualy@code-qualy
+```
+
+Abra uma sessão nova depois de instalar. Para conferir, rode `claude plugin details code-qualy`: ele deve listar 1 skill (`code-qualy`) e 4 agentes (`cq-*`).
+
+- **Atualizar:** `claude plugin update code-qualy`
+- **Desinstalar:** `claude plugin uninstall code-qualy`
+
+> Não use o plugin e a instalação manual ao mesmo tempo: a skill e os agentes apareceriam duas vezes (`code-qualy` e `code-qualy:code-qualy`, `cq-architect` e `code-qualy:cq-architect`). Se você já fez a instalação manual, apague `~/.claude/skills/code-qualy` (ou `~/.claude/skills/code-quality`, nome usado antes da padronização) e `~/.claude/agents/cq-*.md` antes de instalar o plugin.
+
+### Alternativa: instalação manual
 
 Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 
@@ -65,21 +99,17 @@ Copie os arquivos para a pasta de configuração do Claude Code do seu usuário:
 git clone https://github.com/wesleymarz01/claude-skill-code-quality.git
 cd claude-skill-code-quality
 mkdir -p ~/.claude/skills ~/.claude/agents
-cp -r code-quality ~/.claude/skills/
+cp -r skills/code-qualy ~/.claude/skills/
 cp agents/cq-*.md ~/.claude/agents/
 ```
 
-No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`.
-
-Abra uma sessão nova do Claude Code depois de copiar. Agentes criados durante uma sessão só ficam disponíveis a partir da mensagem seguinte.
-
-Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, compare antes de sobrescrever.
+No Windows, `~/.claude` é `C:\Users\<usuario>\.claude`. Abra uma sessão nova depois de copiar. Para atualizar, repita a cópia. Para desinstalar, apague os mesmos arquivos.
 
 ## Como usar
 
 - **Automático:** o Claude Code decide carregar a skill pela descrição quando a tarefa envolve implementar, corrigir, revisar ou refatorar código.
-- **Manual:** digite `/code-quality` para carregá-la explicitamente.
-- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança".
+- **Manual:** digite `/code-qualy:code-qualy` (plugin) ou `/code-qualy` (instalação manual) para carregá-la explicitamente.
+- **Especialistas:** o Claude recomenda e pede autorização. Você também pode pedir diretamente, por exemplo: "use o `cq-security-reviewer` nesta mudança". No plugin, os agentes aparecem com o prefixo `code-qualy:` (por exemplo, `code-qualy:cq-security-reviewer`).
 
 ### Exemplos
 
@@ -92,7 +122,7 @@ Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, co
 
 ## Limitações conhecidas
 
-- **Ativação automática não garantida:** carregar a skill sozinha depende de o modelo escolher fazer isso pela descrição. Use `/code-quality` quando quiser ter certeza.
+- **Ativação automática não garantida:** carregar a skill sozinha depende de o modelo escolher fazer isso pela descrição. Use o comando manual quando quiser ter certeza.
 - **Regras por instrução:** as proibições do `cq-qa-tester` (não editar, não instalar, não testar em produção) estão nas instruções do agente. Ele tem acesso a Bash, que tecnicamente poderia escrever arquivos. Use as permissões do Claude Code se precisar de uma barreira rígida.
 - **Retomar o mesmo agente no 2º ciclo** usa a ferramenta `SendMessage` do Claude Code. Se ela não estiver disponível no seu ambiente, abra o agente de novo enviando só o diff das correções.
 - **Agentes de plugins:** se você usa plugins com revisores próprios, a skill orienta o Claude a preferir os `cq-*` dentro deste fluxo. Isso não desativa os plugins.
@@ -102,7 +132,10 @@ Para atualizar, repita a cópia. Se você já alterou os arquivos instalados, co
 ## Estrutura
 
 ```
-code-quality/
+.claude-plugin/
+  plugin.json              manifesto do plugin code-qualy
+  marketplace.json         marketplace com o mesmo nome, apontando para este repositório
+skills/code-qualy/
   SKILL.md                 regras, níveis, fluxo dos especialistas, ciclos e verificação final
 agents/
   cq-architect.md
@@ -111,11 +144,18 @@ agents/
   cq-security-reviewer.md
 ```
 
+## Nome e identificadores
+
+- **Nome oficial:** Code Qualy (sempre com Y). Nomes anteriores, como Skill Coach Quali, Code Quali e `code-quality`, não são mais usados.
+- **Skill e plugin:** `code-qualy`.
+- **Agentes:** o prefixo `cq-` significa **C**ode **Q**ualy. Os nomes `cq-architect`, `cq-code-reviewer`, `cq-qa-tester` e `cq-security-reviewer` foram mantidos.
+- **Repositório:** o endereço no GitHub continua `wesleymarz01/claude-skill-code-quality`. Ele é um identificador técnico usado nos comandos de instalação.
+
 ## License
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Code Quali is licensed under the Apache License 2.0.
+Code Qualy is licensed under the Apache License 2.0.
 
 Copyright 2026 Wesley Martins.
 
