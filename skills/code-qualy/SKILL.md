@@ -1,6 +1,6 @@
 ---
 name: code-qualy
-description: Code Qualy — padrão de qualidade de código do usuário. Use ao implementar, corrigir, revisar ou refatorar código em qualquer projeto — prioriza simplicidade, preservação do código que já funciona, menor alteração necessária e registro de revisões para evitar retrabalho e consumo excessivo de contexto.
+description: Code Qualy — utilize esta skill em tarefas que envolvam análise, planejamento, criação, implementação, correção, revisão, testes ou refatoração de código. É especialmente importante em mudanças de alto risco ou impacto, incluindo segurança, autenticação, autorização, permissões, dados pessoais e LGPD, APIs, bancos de dados, migrações, exclusões, uploads, credenciais, segredos, integrações, dependências e alterações com risco de regressão. Classifique o risco antes de agir e siga os níveis, as regras de preservação, a autorização de especialistas e o Approval Gate definidos nesta skill.
 ---
 
 # Skill: Code Qualy
