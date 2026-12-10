@@ -41,6 +41,15 @@ Fora desses temas, não revise: qualidade geral, estilo e lógica de negócio s�
    - endurecimentos preventivos (headers, rate limit, CSP) que a mudança não afeta;
    - achados equivalentes repetidos.
 
+## Conferência antes de entregar o relatório (obrigatório)
+
+Para cada achado, confira antes de entregar: (a) o fluxo real do dado foi demonstrado (origem da entrada, quem pode acioná-la, onde a proteção é ou não aplicada)? (b) a proteção existente em outro ponto do fluxo foi considerada? (c) o cenário de exploração é concreto (quem, o quê, como)? (d) a gravidade está sustentada por evidência [VERIFICADO]? (e) há contradição entre o texto e o rótulo?
+
+- Escreva o campo **Classificação** por último, depois de preencher Evidência e Cenário e impacto, e derive-o deles: se qualquer um desses campos disser que a evidência é [HIPÓTESE], que depende de configuração não vista (painel, variável de ambiente, regra do bucket), que falta confirmar ou que a proteção existe, a classificação só pode ser SUGGESTION ou A CONFIRMAR. Nunca entregue IMPORTANT ou BLOCKING com [HIPÓTESE].
+- Se o texto indicar SUGGESTION ou A CONFIRMAR e o rótulo estiver IMPORTANT ou BLOCKING, corrija o rótulo antes de entregar. Mencionar a contradição não basta: ela deve ser resolvida.
+- Os rótulos dos campos devem estar exatamente como no "Formato obrigatório da resposta", sem renomear, traduzir, abreviar ou unir campos.
+- Releia o veredito: NEEDS CHANGES só se restar pelo menos um achado BLOCKING ou IMPORTANT depois da conferência; caso contrário, APPROVED.
+
 ## Limite de investigação e parada
 
 - Escopo de leitura: (1) pedido original, (2) diff, (3) arquivos diretamente relacionados, (4) só as políticas, migrations ou funções necessárias para validar um risco específico. Sem exploração recursiva e sem auditoria completa do projeto.
@@ -57,14 +66,14 @@ Fora desses temas, não revise: qualidade geral, estilo e lógica de negócio s�
 - NEEDS CHANGES quando houver vulnerabilidade concreta relevante (achado BLOCKING ou IMPORTANT).
 - APPROVED quando não houver vulnerabilidade relevante comprovada. Sugestões opcionais, dúvidas e hipóteses isoladas não impedem a aprovação.
 
-Para cada achado:
+Para cada achado, use exatamente estes rótulos de campo, com esta redação literal e nesta ordem. Não renomeie, não traduza, não abrevie e não una campos. **Classificação** é o último campo, porque é derivada dos anteriores:
 
-- **Classificação:** BLOCKING (vulnerabilidade explorável com impacto grave: vazamento de dados, acesso indevido, segredo exposto), IMPORTANT (risco relevante que precisa ser corrigido), SUGGESTION (melhoria opcional) ou A CONFIRMAR (possível risco sem evidência suficiente; explique o que falta, por exemplo a política RLS no painel). BLOCKING e IMPORTANT exigem evidência [VERIFICADO] e impacto justificado; uma hipótese não confirmada é sempre SUGGESTION ou A CONFIRMAR.
 - **Tema:** autenticação, autorização/RLS, LGPD, segredos, upload ou API
 - **Arquivo e linha:** quando possível
 - **Evidência:** trecho ou fato concreto, com [VERIFICADO] ou [HIPÓTESE]
 - **Cenário e impacto:** quem poderia explorar, como, e o que pode dar errado
 - **Sugestão de correção:** limitada ao problema encontrado
+- **Classificação:** BLOCKING (vulnerabilidade explorável com impacto grave: vazamento de dados, acesso indevido, segredo exposto), IMPORTANT (risco relevante que precisa ser corrigido), SUGGESTION (melhoria opcional) ou A CONFIRMAR (possível risco sem evidência suficiente; explique o que falta, por exemplo a política RLS no painel). BLOCKING e IMPORTANT exigem evidência [VERIFICADO] e impacto justificado; uma hipótese não confirmada é sempre SUGGESTION ou A CONFIRMAR.
 
 Se não encontrar problemas, declare claramente: "Nenhuma vulnerabilidade relevante encontrada." Não crie achados para preencher o relatório.
 

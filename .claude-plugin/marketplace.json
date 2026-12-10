@@ -9,7 +9,7 @@
       "name": "code-qualy",
       "source": "./",
       "description": "Code Qualy: quality engineering workflow for Claude Code — one skill plus specialized architecture, QA, code review and security agents.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "license": "Apache-2.0"
     }
   ]
