@@ -1,6 +1,6 @@
 ---
 name: code-qualy
-description: Code Qualy — use ao alterar código que toque mais de um arquivo ou que possa quebrar algo existente: refatoração, renomeação, mudança de assinatura ou contrato, correção de bug com outros chamadores, nova funcionalidade e testes. Use SEMPRE em segurança, autenticação, autorização, permissões, dados pessoais e LGPD, APIs, bancos de dados, migrações, exclusões, uploads, credenciais, segredos, integrações e dependências. Classifique o risco antes de agir e siga os níveis, as regras de preservação, a autorização de especialistas e o Approval Gate definidos nesta skill. Não use em edição trivial de um único arquivo (erro de digitação, texto, formatação, comentário) nem em perguntas que não alterem código.
+description: Code Qualy — use ao alterar código que toque mais de um arquivo ou que possa quebrar algo existente — refatoração, renomeação, mudança de assinatura ou contrato, correção de bug com outros chamadores, nova funcionalidade e testes. Use SEMPRE em segurança, autenticação, autorização, permissões, dados pessoais e LGPD, APIs, bancos de dados, migrações, exclusões, uploads, credenciais, segredos, integrações e dependências. Classifique o risco antes de agir e siga os níveis, as regras de preservação, a autorização de especialistas e o Approval Gate definidos nesta skill. Não use em edição trivial de um único arquivo (erro de digitação, texto, formatação, comentário) nem em perguntas que não alterem código.
 ---
 
 # Skill: Code Qualy
