@@ -31,7 +31,7 @@ Assistentes de código costumam errar para dois lados: mudam código que já fun
 | `cq-code-reviewer` | bugs, lógica, regressões, qualidade da implementação | revisão final | Read, Grep, Glob |
 | `cq-security-reviewer` | autenticação, permissões/RLS, dados pessoais (LGPD), segredos, upload de arquivos, exposição de API | revisão final, **só** se a mudança tocar um desses temas | Read, Grep, Glob |
 
-Todos usam o modelo Sonnet por padrão, nenhum edita arquivos e nenhum pode chamar outro agente. Cada um separa o que verificou do que é hipótese, e hipótese nunca vira bloqueio. O QA marca cada teste como `[EXECUTADO]`, `[ANALISADO]` ou `[NÃO EXECUTADO]`, não instala nem baixa pacotes sem autorização e confere com `git status` que o projeto ficou intacto.
+Todos usam o modelo Sonnet por padrão, nenhum edita arquivos e nenhum pode chamar outro agente. Cada um separa o que verificou do que é hipótese, e hipótese nunca vira bloqueio. O QA marca cada teste como `[EXECUTADO]`, `[ANALISADO]` ou `[NÃO EXECUTADO]`, não instala nem baixa pacotes sem autorização e confere por hash SHA-256 (e, com git, por `git status`) que o projeto ficou intacto.
 
 ### 3. Ordem de entrada
 

@@ -1,0 +1,4 @@
+# Fim de linha consistente entre Windows e Linux (a instalação manual no Windows usava CRLF)
+* text=auto
+*.md text eol=lf
+*.json text eol=lf
